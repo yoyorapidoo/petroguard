@@ -40,7 +40,7 @@ It is used to study how OT networks are attacked, segmented and monitored — **
 
 ## Roadmap
 
-- [ ] **Phase 1 — Process**: simulated tank/pump process + OpenPLC program + FUXA HMI
+- [ ] **Phase 1 — Process**: simulated tank/pump process + OpenPLC program + FUXA HMI — *code ready, see [docs/phase1-process.md](docs/phase1-process.md)*
 - [ ] **Phase 2 — Network**: Purdue zones and firewall rules in OPNsense
 - [ ] **Phase 3 — Attacks**: unauthorized Modbus writes, setpoint tampering, OT network scanning, rogue HMI
 - [ ] **Phase 4 — Detection**: Suricata/Zeek rules for each scenario

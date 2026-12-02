@@ -1,0 +1,35 @@
+# PetroGuard - Phase 1: process, PLC and HMI on a single lab network.
+# Network segmentation (Purdue zones) comes in Phase 2.
+name: petroguard
+
+services:
+  openplc:
+    build: https://github.com/thiagoralves/OpenPLC_v3.git
+    container_name: openplc
+    ports:
+      - "8080:8080"   # OpenPLC web interface
+      - "502:502"     # Modbus TCP
+    networks: [ot-lab]
+    restart: unless-stopped
+
+  simulator:
+    build: ./process
+    container_name: process-simulator
+    command: ["python", "simulator.py", "--host", "openplc", "--port", "502"]
+    depends_on: [openplc]
+    networks: [ot-lab]
+    restart: unless-stopped
+
+  fuxa:
+    image: frangoteam/fuxa:latest
+    container_name: fuxa-hmi
+    ports:
+      - "1881:1881"   # FUXA HMI web interface
+    volumes:
+      - ./hmi/fuxa-appdata:/usr/src/app/FUXA/server/_appdata
+    networks: [ot-lab]
+    restart: unless-stopped
+
+networks:
+  ot-lab:
+    driver: bridge

@@ -1,6 +1,6 @@
 # PetroGuard — OT/ICS Security Lab for an Oil Pumping Station
 
-> 🚧 **Work in progress** — this lab is being built step by step. See the roadmap below.
+this lab is being built step by step, see the roadmap below
 
 PetroGuard is a fully virtual industrial cybersecurity lab simulating a crude-oil pumping station.
 It is used to study how OT networks are attacked, segmented and monitored — **in an isolated lab only**.
